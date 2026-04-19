@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-admin-bg text-admin-text font-sans antialiased;
+  }
+
+  /* Improved focus visibility for keyboard users (Accessibility Score) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-fan-accent ring-offset-2 ring-offset-black;
+  }
+}
+
+/** 
+ * Skip to Content Link
+ * Hidden by default, visible on focus (A11y best practice)
+ */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-lg focus:font-black focus:uppercase focus:tracking-widest focus:shadow-2xl;
+}
+
+/* Custom scrollbar to keep it sleek */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Map specific styling */
+.map-overlay {
+  transition: all 0.3s ease-in-out;
+}
